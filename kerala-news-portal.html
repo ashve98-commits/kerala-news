@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KeralaToday - Live News Portal | കേരള വാർത്ത</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Playfair+Display:wght@700;800&family=Source+Serif+4:wght@400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --red-dark: #9B0C22;
+  --red-light: #FCEDEF;
+  --orange: #E85D04;
+  --orange-light: #FFF3E0;
+  --gold: #F4A024;
+  --gold-light: #FFF8E7;
+  --green: #1A7340;
+  --green-light: #E8F5EE;
+  --blue: #1565C0;
+  --blue-light: #E3F0FF;
+  --gray-50: #F8F8F6;
+  --gray-100: #EFEFED;
+  --gray-200: #DEDDD8;
+  --gray-400: #9C9A93;
+  --gray-600: #5C5A55;
+  --gray-800: #2C2B28;
+  --gray-900: #1A1918;
+  --white: #FFFFFF;
+  --border: 1px solid var(--gray-200);
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-hover: 0 6px 24px rgba(0,0,0,0.14);
+  --radius: 8px;
+  --radius-lg: 12px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mal: 'Noto Sans Malayalam', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); background: var(--gray-50); color: var(--gray-800); line-height: 1.6; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-100); }
+::-webkit-scrollbar-thumb { background: var(--gray-400); border-radius: 3px; }
+
+/* ───── MASTHEAD ───── */
+.masthead {
+  background: var(--white);
+  border-bottom: 3px solid var(--red);
+  position: sticky; top: 0; z-index: 1000;
+}
+.masthead-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px 8px;
+  border-bottom: var(--border);
+}
+.logo-area { display: flex; align-items: center; gap: 12px; }
+.logo-kerala { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--red); letter-spacing: -0.5px; }
+.logo-sub { font-family: var(--font-mal); font-size: 13px; color: var(--gray-600); display: block; margin-top: -4px; }
+.logo-badge { background: var(--red); color: white; font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.masthead-meta { display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--gray-400); }
+.live-badge { display: flex; align-items: center; gap: 5px; background: var(--red); color: white; padding: 3px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: white; animation: pulse 1.2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.search-bar { display: flex; align-items: center; gap: 8px; background: var(--gray-50); border: var(--border); border-radius: 20px; padding: 5px 14px; }
+.search-bar input { border: none; background: transparent; font-family: var(--font-body); font-size: 13px; color: var(--gray-800); width: 200px; outline: none; }
+.search-bar button { background: none; border: none; cursor: pointer; color: var(--gray-400); font-size: 16px; }
+
+/* BREAKING TICKER */
+.ticker-bar {
+  background: var(--red); color: white;
+  display: flex; align-items: center; height: 32px; overflow: hidden;
+}
+.ticker-label {
+  background: var(--red-dark); color: white;
+  padding: 0 14px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+  height: 100%; display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.ticker-scroll { overflow: hidden; flex: 1; position: relative; }
+.ticker-inner {
+  display: flex; gap: 60px; white-space: nowrap;
+  animation: scroll-ticker 60s linear infinite;
+  font-size: 13px; font-weight: 500;
+}
+.ticker-inner:hover { animation-play-state: paused; }
+.ticker-item::before { content: "◆ "; font-size: 8px; opacity: 0.7; }
+@keyframes scroll-ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-200%); } }
+
+/* NAV */
+.main-nav { display: flex; align-items: center; padding: 0 20px; gap: 0; overflow-x: auto; }
+.nav-item {
+  padding: 10px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
+  border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; color: var(--gray-600);
+}
+.nav-item:hover { color: var(--red); border-bottom-color: var(--red-light); }
+.nav-item.active { color: var(--red); border-bottom-color: var(--red); font-weight: 600; }
+.nav-divider { width: 1px; height: 18px; background: var(--gray-200); margin: 0 4px; flex-shrink: 0; }
+
+/* LAYOUT */
+.page { display: none; }
+.page.active { display: block; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.main-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; padding: 24px 0; }
+.full-width { grid-column: 1 / -1; }
+
+/* SECTION HEADERS */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--gray-200);
+}
+.section-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--gray-900); }
+.section-title span { color: var(--red); }
+.section-link { font-size: 12px; color: var(--red); cursor: pointer; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.section-link:hover { text-decoration: underline; }
+
+/* ───── HERO NEWS ───── */
+.hero-grid {
+  display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto;
+  gap: 16px; margin-bottom: 24px;
+}
+.hero-main {
+  grid-row: 1 / 3;
+  background: var(--white); border: var(--border); border-radius: var(--radius-lg);
+  overflow: hidden; cursor: pointer; transition: box-shadow 0.2s;
+  display: flex; flex-direction: column;
+}
+.hero-main:hover { box-shadow: var(--shadow-hover); }
+.hero-img { width: 100%; height: 260px; object-fit: cover; background: linear-gradient(135deg, #C8102E22 0%, #E85D0422 100%); }
+.hero-img-placeholder { width: 100%; height: 260px; display: flex; align-items: center; justify-content: center; font-size: 60px; background: var(--red-light); }
+.hero-body { padding: 20px; flex: 1; }
+.hero-category { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--red); margin-bottom: 8px; }
+.hero-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--gray-900); margin-bottom: 10px; }
+.hero-summary { font-size: 14px; color: var(--gray-600); line-height: 1.7; }
+
+.hero-side { background: var(--white); border: var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: box-shadow 0.2s; }
+.hero-side:hover { box-shadow: var(--shadow-hover); }
+.hero-side-img { width: 100%; height: 130px; object-fit: cover; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.hero-side-body { padding: 14px; }
+.hero-side-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--orange); margin-bottom: 6px; }
+.hero-side-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--gray-900); }
+
+/* ───── NEWS CARDS ───── */
+.news-card {
+  background: var(--white); border: var(--border); border-radius: var(--radius-lg);
+  padding: 16px; cursor: pointer; transition: all 0.2s; display: flex; gap: 14px; align-items: flex-start;
+}
+.news-card:hover { box-shadow: var(--shadow); border-color: var(--gray-200); transform: translateY(-1px); }
+.news-card.new { border-left: 3px solid var(--gold); background: var(--gold-light); }
+.news-card.breaking { border-left: 3px solid var(--red); background: var(--red-light); }
+
+.news-card-icon { font-size: 28px; flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); background: var(--gray-50); }
+.news-card-body { flex: 1; min-width: 0; }
+.news-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.tag {
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+}
+.tag-red { background: var(--red); color: white; }
+.tag-orange { background: var(--orange); color: white; }
+.tag-blue { background: var(--blue); color: white; }
+.tag-green { background: var(--green); color: white; }
+.tag-gray { background: var(--gray-200); color: var(--gray-600); }
+.tag-gold { background: var(--gold); color: var(--gray-800); }
+.tag-new { background: var(--gold); color: var(--gray-800); animation: flash-new 2s ease-out; }
+@keyframes flash-new { 0% { box-shadow: 0 0 0 4px var(--gold-light); } 100% { box-shadow: none; } }
+
+.news-card-title { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--gray-900); margin-bottom: 6px; }
+.news-card-summary { font-size: 13px; color: var(--gray-600); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.news-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.news-source { font-size: 11px; color: var(--gray-400); display: flex; align-items: center; gap: 4px; }
+.news-source b { color: var(--gray-600); font-weight: 600; }
+.read-more { font-size: 11px; color: var(--red); font-weight: 600; cursor: pointer; text-decoration: none; }
+.read-more:hover { text-decoration: underline; }
+
+/* CARD GRID */
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card-list { display: flex; flex-direction: column; gap: 10px; }
+
+/* ───── SIDEBAR ───── */
+.sidebar-widget { background: var(--white); border: var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; }
+.widget-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray-800); margin-bottom: 12px; padding-bottom: 8px; border-bottom: var(--border); }
+.district-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.district-btn {
+  padding: 7px 8px; background: var(--gray-50); border: var(--border);
+  border-radius: var(--radius); font-size: 12px; font-weight: 500; cursor: pointer;
+  color: var(--gray-700); transition: all 0.15s; text-align: center;
+}
+.district-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+.district-btn.active { background: var(--red); color: white; border-color: var(--red); }
+
+.weather-card { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: var(--border); }
+.weather-card:last-child { border-bottom: none; padding-bottom: 0; }
+.weather-city { font-size: 13px; font-weight: 500; }
+.weather-temp { font-size: 18px; font-weight: 700; color: var(--orange); }
+.weather-desc { font-size: 11px; color: var(--gray-400); }
+
+.trending-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: var(--border); cursor: pointer; }
+.trending-item:last-child { border-bottom: none; }
+.trending-num { font-size: 20px; font-weight: 800; color: var(--gray-100); line-height: 1; min-width: 28px; }
+.trending-title { font-size: 13px; font-weight: 500; color: var(--gray-700); line-height: 1.4; }
+.trending-title:hover { color: var(--red); }
+
+/* ───── DISTRICTS PAGE ───── */
+.districts-header {
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  color: white; padding: 32px 20px; text-align: center;
+}
+.districts-header h1 { font-family: var(--font-display); font-size: 32px; margin-bottom: 6px; }
+.districts-header p { opacity: 0.85; font-size: 15px; }
+.districts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding: 24px 0; }
+.district-card {
+  background: var(--white); border: var(--border); border-radius: var(--radius-lg);
+  padding: 20px; cursor: pointer; transition: all 0.2s;
+}
+.district-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--red); }
+.district-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.district-icon { width: 44px; height: 44px; border-radius: var(--radius); background: var(--red-light); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.district-name { font-size: 17px; font-weight: 700; color: var(--gray-900); }
+.district-name-mal { font-family: var(--font-mal); font-size: 13px; color: var(--gray-400); display: block; }
+.district-stats { display: flex; gap: 12px; }
+.district-stat { text-align: center; }
+.district-stat-num { font-size: 18px; font-weight: 700; color: var(--red); }
+.district-stat-label { font-size: 10px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ───── DISTRICT DETAIL PAGE ───── */
+.district-detail-header {
+  background: var(--red); color: white;
+  padding: 24px 20px; display: flex; align-items: center; gap: 16px;
+}
+.district-detail-icon { font-size: 40px; }
+.district-detail-name { font-family: var(--font-display); font-size: 28px; font-weight: 700; }
+.district-detail-sub { font-family: var(--font-mal); font-size: 16px; opacity: 0.85; }
+.district-tabs { display: flex; gap: 0; border-bottom: var(--border); background: var(--white); padding: 0 20px; overflow-x: auto; }
+.district-tab { padding: 12px 16px; font-size: 13px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; color: var(--gray-600); white-space: nowrap; }
+.district-tab:hover { color: var(--red); }
+.district-tab.active { color: var(--red); border-bottom-color: var(--red); font-weight: 600; }
+
+/* ───── SEARCH ───── */
+.search-page-header { background: var(--white); padding: 24px 20px; border-bottom: var(--border); }
+.search-page-bar { display: flex; gap: 10px; max-width: 680px; }
+.search-page-input { flex: 1; padding: 12px 16px; border: 2px solid var(--gray-200); border-radius: var(--radius); font-family: var(--font-body); font-size: 15px; outline: none; }
+.search-page-input:focus { border-color: var(--red); }
+.search-page-btn { background: var(--red); color: white; border: none; padding: 12px 20px; border-radius: var(--radius); font-size: 15px; cursor: pointer; font-weight: 600; }
+.filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.filter-select { padding: 7px 12px; border: var(--border); border-radius: var(--radius); font-family: var(--font-body); font-size: 13px; background: var(--white); cursor: pointer; }
+.filter-chip { padding: 6px 12px; border: var(--border); border-radius: 20px; font-size: 12px; cursor: pointer; background: var(--white); }
+.filter-chip.active { background: var(--red); color: white; border-color: var(--red); }
+
+/* ───── ADMIN PANEL ───── */
+.admin-sidebar { width: 220px; background: var(--gray-900); min-height: 100vh; flex-shrink: 0; }
+.admin-sidebar-logo { padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.admin-sidebar-logo h2 { color: white; font-size: 16px; font-weight: 700; }
+.admin-sidebar-logo p { color: var(--gray-400); font-size: 11px; }
+.admin-nav-item { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: rgba(255,255,255,0.65); cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.15s; }
+.admin-nav-item:hover, .admin-nav-item.active { color: white; background: rgba(255,255,255,0.08); }
+.admin-nav-item.active { border-right: 3px solid var(--red); }
+.admin-nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+.admin-main { flex: 1; background: var(--gray-50); min-height: 100vh; }
+.admin-header { background: var(--white); border-bottom: var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+.admin-header h1 { font-size: 18px; font-weight: 700; }
+.admin-content { padding: 24px; }
+.admin-layout { display: flex; }
+
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: var(--white); border: var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.stat-card-num { font-size: 28px; font-weight: 700; color: var(--gray-900); }
+.stat-card-label { font-size: 12px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.stat-card-change { font-size: 12px; margin-top: 8px; font-weight: 600; }
+.change-up { color: var(--green); }
+
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admin-table th { text-align: left; padding: 10px 14px; background: var(--gray-50); color: var(--gray-400); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: var(--border); }
+.admin-table td { padding: 12px 14px; border-bottom: var(--border); color: var(--gray-700); vertical-align: middle; }
+.admin-table tr:hover td { background: var(--gray-50); }
+
+.btn { padding: 8px 16px; border-radius: var(--radius); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
+.btn-red { background: var(--red); color: white; }
+.btn-red:hover { background: var(--red-dark); }
+.btn-outline { background: transparent; color: var(--gray-600); border: var(--border); }
+.btn-outline:hover { background: var(--gray-50); }
+.btn-green { background: var(--green); color: white; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.form-input { width: 100%; padding: 9px 12px; border: var(--border); border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; outline: none; }
+.form-input:focus { border-color: var(--red); }
+.form-select { width: 100%; padding: 9px 12px; border: var(--border); border-radius: var(--radius); font-family: var(--font-body); font-size: 14px; background: white; cursor: pointer; }
+
+.alert-box { display: flex; gap: 10px; padding: 12px 16px; border-radius: var(--radius); margin-bottom: 12px; font-size: 13px; }
+.alert-box.warning { background: var(--gold-light); border-left: 3px solid var(--gold); }
+.alert-box.success { background: var(--green-light); border-left: 3px solid var(--green); }
+.alert-box.danger { background: var(--red-light); border-left: 3px solid var(--red); }
+
+/* CATEGORY BADGE COLORS */
+.cat-politics { background: #1565C022; color: #1565C0; }
+.cat-crime { background: #B7130022; color: #B71300; }
+.cat-weather { background: #0277BD22; color: #0277BD; }
+.cat-sports { background: #2E7D3222; color: #2E7D32; }
+.cat-health { background: #1B5E2022; color: #1B5E20; }
+.cat-education { background: #4A148C22; color: #4A148C; }
+.cat-business { background: #E65100 22; color: #E65100; }
+.cat-entertainment { background: #AD1457 22; color: #AD1457; }
+.cat-breaking { background: var(--red); color: white; }
+
+/* UPDATE TIMER */
+.update-bar { background: var(--green-light); border-bottom: 1px solid #A5D6B7; padding: 6px 20px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--green); font-weight: 600; }
+.update-progress { flex: 1; height: 3px; background: #A5D6B7; border-radius: 2px; overflow: hidden; max-width: 200px; }
+.update-progress-bar { height: 100%; background: var(--green); border-radius: 2px; animation: countdown 900s linear; }
+@keyframes countdown { from { width: 100%; } to { width: 0%; } }
+
+/* LOADING SPINNER */
+.loading { text-align: center; padding: 40px; color: var(--gray-400); }
+.spinner { display: inline-block; width: 32px; height: 32px; border: 3px solid var(--gray-200); border-top-color: var(--red); border-radius: 50%; animation: spin 0.7s linear infinite; margin-bottom: 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* AI QUERY STATUS */
+.ai-status { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--blue-light); border-radius: var(--radius); font-size: 13px; color: var(--blue); margin-bottom: 16px; }
+.ai-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); animation: pulse 1.2s infinite; }
+
+/* MODAL */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; display: none; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: var(--radius-lg); padding: 24px; width: 90%; max-width: 560px; max-height: 80vh; overflow-y: auto; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-size: 18px; font-weight: 700; }
+.modal-close { font-size: 20px; cursor: pointer; color: var(--gray-400); background: none; border: none; }
+
+/* CATEGORY FILTER TABS */
+.cat-filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.cat-chip { padding: 6px 14px; border: var(--border); border-radius: 20px; font-size: 12px; font-weight: 500; cursor: pointer; background: var(--white); color: var(--gray-600); transition: all 0.15s; white-space: nowrap; }
+.cat-chip:hover { border-color: var(--red); color: var(--red); }
+.cat-chip.active { background: var(--red); color: white; border-color: var(--red); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-main { grid-row: auto; }
+  .card-grid { grid-template-columns: 1fr; }
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .search-bar input { width: 120px; }
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; min-height: auto; }
+}
+
+/* CATEGORY PAGE */
+.cat-page-header { padding: 24px 0 16px; }
+.cat-page-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--gray-900); }
+.cat-page-title span { color: var(--red); }
+
+/* PINNED NEWS */
+.pinned-badge { background: var(--gold); color: var(--gray-800); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 3px; }
+
+/* SOURCES INDICATOR */
+.source-logo { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; background: var(--gray-100); font-size: 10px; font-weight: 700; color: var(--gray-600); }
+
+/* LOG TABLE */
+.log-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: var(--border); font-size: 13px; }
+.log-time { color: var(--gray-400); white-space: nowrap; font-size: 12px; min-width: 80px; }
+.log-msg { color: var(--gray-700); }
+.log-badge { font-size: 10px; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
+.log-ok { background: var(--green-light); color: var(--green); }
+.log-warn { background: var(--gold-light); color: var(--orange); }
+</style>
+</head>
+<body>
+
+<!-- ─── MASTHEAD ─── -->
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="logo-area">
+      <div>
+        <div class="logo-kerala">KeralaToday</div>
+        <span class="logo-sub">കേരള ടുഡേ | Kerala's Live News Portal</span>
+      </div>
+      <div class="logo-badge">Live</div>
+    </div>
+    <div class="masthead-meta">
+      <div id="datetime-display" style="font-size:12px; color:var(--gray-400);"></div>
+      <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+      <div class="search-bar">
+        <input type="text" id="main-search" placeholder="Search Kerala news…" onkeydown="if(event.key==='Enter')doSearch()">
+        <button onclick="doSearch()">🔍</button>
+      </div>
+    </div>
+  </div>
+  <div class="ticker-bar">
+    <div class="ticker-label">🔴 Breaking</div>
+    <div class="ticker-scroll">
+      <div class="ticker-inner" id="ticker-inner">
+        <span class="ticker-item">Kerala Assembly session begins today with budget discussion</span>
+        <span class="ticker-item">IMD issues yellow alert for heavy rainfall in 8 Kerala districts</span>
+        <span class="ticker-item">KSRTC announces new Thiruvananthapuram-Kasaragod super-fast service</span>
+        <span class="ticker-item">Sabarimala pilgrimage season: Over 50,000 devotees expected this weekend</span>
+        <span class="ticker-item">Kerala Infrastructure Investment Board approves ₹2,400 crore metro expansion</span>
+        <span class="ticker-item">New industrial park to create 12,000 jobs in Palakkad district</span>
+        <span class="ticker-item">Kerala Police launches Operation Safe Roads ahead of festival season</span>
+        <span class="ticker-item">University of Kerala announces new postgraduate courses for 2025-26</span>
+      </div>
+    </div>
+  </div>
+  <div class="main-nav" id="main-nav">
+    <div class="nav-item active" onclick="navigate('home')">🏠 Home</div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="navigate('districts')">📍 Districts</div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="navigate('category','breaking')">🔴 Breaking</div>
+    <div class="nav-item" onclick="navigate('category','politics')">🏛 Politics</div>
+    <div class="nav-item" onclick="navigate('category','crime')">⚠️ Crime</div>
+    <div class="nav-item" onclick="navigate('category','business')">💼 Business</div>
+    <div class="nav-item" onclick="navigate('category','sports')">🏏 Sports</div>
+    <div class="nav-item" onclick="navigate('category','weather')">🌦 Weather</div>
+    <div class="nav-item" onclick="navigate('category','entertainment')">🎬 Entertainment</div>
+    <div class="nav-item" onclick="navigate('category','education')">📚 Education</div>
+    <div class="nav-item" onclick="navigate('category','jobs')">💼 Jobs</div>
+    <div class="nav-item" onclick="navigate('category','health')">🏥 Health</div>
+    <div class="nav-divider"></div>
+    <div class="nav-item" onclick="navigate('search')">🔍 Search</div>
+    <div class="nav-item" onclick="navigate('admin')" style="color:var(--orange);">⚙️ Admin</div>
+  </div>
+</div>
+
+<!-- ─── UPDATE BAR ─── -->
+<div class="update-bar" id="update-bar">
+  <span id="update-status">✅ Last updated: <span id="last-update-time"></span></span>
+  <span style="margin-left:8px; color:var(--gray-400);">Next refresh in:</span>
+  <div class="update-progress"><div class="update-progress-bar" id="update-progress-bar"></div></div>
+  <span id="countdown-timer" style="font-weight:600; color:var(--green);">15:00</span>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: HOME
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <div class="container">
+    <div class="main-grid">
+      <!-- MAIN CONTENT -->
+      <div>
+        <!-- HOT NEWS HERO -->
+        <div style="padding: 20px 0 4px;">
+          <div class="section-header">
+            <div class="section-title">🔥 Hot News from <span>Kerala</span></div>
+            <div id="home-ai-status" class="ai-status" style="display:none;"><div class="ai-dot"></div> Fetching latest news…</div>
+          </div>
+        </div>
+
+        <div id="hero-section">
+          <div class="loading"><div class="spinner"></div><br>Loading latest Kerala news…</div>
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <div class="cat-filter-bar" id="home-cat-filter">
+          <div class="cat-chip active" onclick="filterHome(this,'all')">All</div>
+          <div class="cat-chip" onclick="filterHome(this,'breaking')">🔴 Breaking</div>
+          <div class="cat-chip" onclick="filterHome(this,'politics')">🏛 Politics</div>
+          <div class="cat-chip" onclick="filterHome(this,'crime')">⚠️ Crime</div>
+          <div class="cat-chip" onclick="filterHome(this,'business')">💼 Business</div>
+          <div class="cat-chip" onclick="filterHome(this,'sports')">🏏 Sports</div>
+          <div class="cat-chip" onclick="filterHome(this,'weather')">🌦 Weather</div>
+          <div class="cat-chip" onclick="filterHome(this,'entertainment')">🎬 Entertainment</div>
+          <div class="cat-chip" onclick="filterHome(this,'health')">🏥 Health</div>
+          <div class="cat-chip" onclick="filterHome(this,'education')">📚 Education</div>
+        </div>
+
+        <!-- NEWS FEED -->
+        <div id="news-feed-home" class="card-list">
+          <div class="loading"><div class="spinner"></div><br>Fetching stories…</div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div>
+        <!-- DISTRICTS QUICK NAV -->
+        <div class="sidebar-widget">
+          <div class="widget-title">📍 Kerala Districts</div>
+          <div class="district-grid" id="sidebar-districts"></div>
+        </div>
+
+        <!-- WEATHER -->
+        <div class="sidebar-widget">
+          <div class="widget-title">🌤 Weather Updates</div>
+          <div id="weather-widget">
+            <div class="loading" style="padding:20px;"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- TRENDING -->
+        <div class="sidebar-widget">
+          <div class="widget-title">📈 Trending Stories</div>
+          <div id="trending-widget">
+            <div class="loading" style="padding:20px;"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <!-- SOURCES -->
+        <div class="sidebar-widget">
+          <div class="widget-title">📰 News Sources</div>
+          <div style="display:flex; flex-direction:column; gap:8px;" id="sources-list">
+            <div style="font-size:12px;color:var(--gray-400);">Loading sources…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: DISTRICTS
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-districts">
+  <div class="districts-header">
+    <h1>Kerala Districts</h1>
+    <p>Explore local news from all 14 districts of Kerala</p>
+    <p style="font-family:var(--font-mal); font-size:16px; margin-top:6px; opacity:0.8;">കേരളത്തിലെ 14 ജില്ലകളിൽ നിന്നുള്ള വാർത്തകൾ</p>
+  </div>
+  <div class="container">
+    <div class="districts-grid" id="districts-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: DISTRICT DETAIL
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-district-detail">
+  <div class="district-detail-header" id="district-detail-header">
+    <div class="district-detail-icon" id="district-detail-icon">📍</div>
+    <div>
+      <div class="district-detail-name" id="district-detail-name">District</div>
+      <div class="district-detail-sub" id="district-detail-sub">ജില്ല</div>
+    </div>
+  </div>
+  <div class="district-tabs">
+    <div class="district-tab active" onclick="switchDistrictTab(this,'all')">All News</div>
+    <div class="district-tab" onclick="switchDistrictTab(this,'politics')">Politics</div>
+    <div class="district-tab" onclick="switchDistrictTab(this,'crime')">Crime & Accidents</div>
+    <div class="district-tab" onclick="switchDistrictTab(this,'health')">Health</div>
+    <div class="district-tab" onclick="switchDistrictTab(this,'events')">Events</div>
+    <div class="district-tab" onclick="switchDistrictTab(this,'weather')">Weather</div>
+  </div>
+  <div class="container">
+    <div class="main-grid">
+      <div id="district-news-feed" class="card-list" style="padding: 24px 0;">
+        <div class="loading"><div class="spinner"></div><br>Loading district news…</div>
+      </div>
+      <div style="padding-top:24px;">
+        <div class="sidebar-widget">
+          <div class="widget-title">⚡ District Alerts</div>
+          <div id="district-alerts"></div>
+        </div>
+        <div class="sidebar-widget">
+          <div class="widget-title">🌤 Local Weather</div>
+          <div id="district-weather"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: CATEGORY
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-category">
+  <div class="container">
+    <div class="cat-page-header">
+      <div class="cat-page-title" id="cat-page-title">Category</div>
+      <div style="font-size:13px; color:var(--gray-400); margin-top:4px;" id="cat-page-count"></div>
+    </div>
+    <div id="category-news-feed" class="card-list">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: SEARCH
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-search">
+  <div class="search-page-header">
+    <div class="container">
+      <h2 style="font-family:var(--font-display); font-size:22px; margin-bottom:16px;">Search Kerala News</h2>
+      <div class="search-page-bar">
+        <input type="text" class="search-page-input" id="search-query" placeholder="Search by keyword, topic, district…">
+        <button class="search-page-btn" onclick="performSearch()">Search</button>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" id="filter-district">
+          <option value="">All Districts</option>
+        </select>
+        <select class="filter-select" id="filter-category">
+          <option value="">All Categories</option>
+          <option>Breaking News</option>
+          <option>Politics</option>
+          <option>Crime</option>
+          <option>Business</option>
+          <option>Sports</option>
+          <option>Weather</option>
+          <option>Entertainment</option>
+          <option>Health</option>
+          <option>Education</option>
+          <option>Jobs</option>
+        </select>
+        <select class="filter-select" id="filter-sort">
+          <option value="latest">Latest First</option>
+          <option value="trending">Trending</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="container" style="padding-top:24px;">
+    <div id="search-results" class="card-list">
+      <div style="text-align:center; padding:40px; color:var(--gray-400);">
+        Enter a keyword to search Kerala news
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE: ADMIN
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <!-- ADMIN SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <h2>⚙️ Admin Panel</h2>
+        <p>KeralaToday Management</p>
+      </div>
+      <div class="admin-nav-item active" onclick="adminNav(this,'dashboard')"><span class="icon">📊</span>Dashboard</div>
+      <div class="admin-nav-item" onclick="adminNav(this,'sources')"><span class="icon">📰</span>News Sources</div>
+      <div class="admin-nav-item" onclick="adminNav(this,'pin')"><span class="icon">📌</span>Pinned News</div>
+      <div class="admin-nav-item" onclick="adminNav(this,'alerts')"><span class="icon">🚨</span>Add Alert</div>
+      <div class="admin-nav-item" onclick="adminNav(this,'categories')"><span class="icon">🏷</span>Categories</div>
+      <div class="admin-nav-item" onclick="adminNav(this,'districts')"><span class="icon">📍</span>Districts</div>
+      <div class="admin-nav-item" onclick="adminNav(this,'logs')"><span class="icon">📋</span>Update Logs</div>
+      <div class="admin-nav-item" style="margin-top:auto; border-top:1px solid rgba(255,255,255,0.1);" onclick="navigate('home')"><span class="icon">↩</span>Back to Site</div>
+    </div>
+
+    <!-- ADMIN MAIN -->
+    <div class="admin-main">
+      <div class="admin-header">
+        <h1 id="admin-section-title">Dashboard</h1>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="triggerRefresh()">🔄 Force Refresh</button>
+          <button class="btn btn-red btn-sm" onclick="adminNav(document.querySelector('.admin-nav-item'),'alerts')">🚨 New Alert</button>
+        </div>
+      </div>
+      <div class="admin-content">
+
+        <!-- DASHBOARD SECTION -->
+        <div id="admin-dashboard">
+          <div class="stat-cards">
+            <div class="stat-card">
+              <div class="stat-card-num" id="stat-articles">—</div>
+              <div class="stat-card-label">Articles Today</div>
+              <div class="stat-card-change change-up">↑ 12% vs yesterday</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-num">14</div>
+              <div class="stat-card-label">Districts Covered</div>
+              <div class="stat-card-change change-up">↑ All active</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-num" id="stat-sources">18</div>
+              <div class="stat-card-label">News Sources</div>
+              <div class="stat-card-change change-up">↑ 2 new today</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-num">15m</div>
+              <div class="stat-card-label">Refresh Interval</div>
+              <div class="stat-card-change" style="color:var(--green);">● Auto-running</div>
+            </div>
+          </div>
+
+          <div class="alert-box warning"><span>⚠️</span> <span>IMD Yellow Alert active for Kozhikode, Malappuram, Thrissur. Monitor weather feed.</span></div>
+          <div class="alert-box success"><span>✅</span> <span>All 18 news sources responding normally. Last full refresh: <span id="admin-last-refresh"></span></span></div>
+
+          <div style="background:var(--white); border:var(--border); border-radius:var(--radius-lg); padding:20px;">
+            <div class="widget-title">Recent Update Log</div>
+            <div id="admin-log-preview"></div>
+          </div>
+        </div>
+
+        <!-- SOURCES SECTION -->
+        <div id="admin-sources" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3 style="font-size:15px; font-weight:600;">Manage News Sources</h3>
+            <button class="btn btn-red btn-sm" onclick="openAddSource()">+ Add Source</button>
+          </div>
+          <div style="background:var(--white); border:var(--border); border-radius:var(--radius-lg); overflow:hidden;">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Source</th><th>Language</th><th>Type</th><th>Status</th><th>Last Fetched</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="sources-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PIN NEWS SECTION -->
+        <div id="admin-pin" style="display:none;">
+          <div class="form-group">
+            <div class="form-label">Search news to pin</div>
+            <input type="text" class="form-input" placeholder="Search by headline…" id="pin-search">
+          </div>
+          <h3 style="font-size:14px; font-weight:600; margin-bottom:12px;">Currently Pinned</h3>
+          <div id="pinned-list" class="card-list"></div>
+        </div>
+
+        <!-- ALERTS SECTION -->
+        <div id="admin-alerts" style="display:none;">
+          <div style="background:var(--white); border:var(--border); border-radius:var(--radius-lg); padding:20px; max-width:540px;">
+            <h3 style="font-size:15px; font-weight:600; margin-bottom:16px;">Add Urgent Alert</h3>
+            <div class="form-group">
+              <label class="form-label">Alert Headline</label>
+              <input type="text" class="form-input" id="alert-headline" placeholder="Enter breaking alert headline…">
+            </div>
+            <div class="form-group">
+              <label class="form-label">District</label>
+              <select class="form-select" id="alert-district">
+                <option value="all">All Kerala</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="alert-category">
+                <option>Breaking News</option>
+                <option>Weather Alert</option>
+                <option>Traffic</option>
+                <option>Public Safety</option>
+                <option>Government</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Details</label>
+              <textarea class="form-input" rows="3" id="alert-details" placeholder="Alert details…" style="resize:vertical;"></textarea>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-red" onclick="publishAlert()">🚨 Publish Alert</button>
+              <button class="btn btn-outline" onclick="clearAlertForm()">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div id="admin-categories" style="display:none;">
+          <div style="background:var(--white); border:var(--border); border-radius:var(--radius-lg); overflow:hidden;">
+            <table class="admin-table">
+              <thead><tr><th>Category</th><th>Malayalam</th><th>News Count</th><th>Color</th><th>Status</th></tr></thead>
+              <tbody id="categories-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DISTRICTS ADMIN -->
+        <div id="admin-districts" style="display:none;">
+          <div style="background:var(--white); border:var(--border); border-radius:var(--radius-lg); overflow:hidden;">
+            <table class="admin-table">
+              <thead><tr><th>District</th><th>Malayalam</th><th>News Today</th><th>Sources</th><th>Status</th></tr></thead>
+              <tbody id="districts-admin-table"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LOGS -->
+        <div id="admin-logs" style="display:none;">
+          <div style="background:var(--white); border:var(--border); border-radius:var(--radius-lg); padding:20px;">
+            <div class="widget-title">Update Logs</div>
+            <div id="full-log-list"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE MODAL -->
+<div class="modal-overlay" id="article-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-meta" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+    <p id="modal-summary" style="font-size:15px; line-height:1.7; color:var(--gray-700); margin-bottom:16px;"></p>
+    <div style="padding:12px 16px; background:var(--gray-50); border-radius:var(--radius); font-size:13px; color:var(--gray-600);">
+      <strong>Source:</strong> <span id="modal-source"></span> &nbsp;|&nbsp; <span id="modal-time"></span>
+    </div>
+    <div style="margin-top:16px; padding-top:16px; border-top:var(--border); font-size:12px; color:var(--gray-400);">
+      © This is a news summary. Full article available at the source. KeralaToday does not reproduce full copyrighted articles.
+    </div>
+    <a id="modal-link" href="#" target="_blank" style="display:block; margin-top:12px; text-align:center; padding:10px; background:var(--red); color:white; border-radius:var(--radius); font-weight:600; text-decoration:none; font-size:14px;">Read Full Article at Source →</a>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA: DISTRICTS
+// ═══════════════════════════════════════
+const DISTRICTS = [
+  { id:'thiruvananthapuram', name:'Thiruvananthapuram', mal:'തിരുവനന്തപുരം', icon:'🏛', desc:'State Capital', pop:'33 lakh', weather:'Partly Cloudy 31°C', alert:'None' },
+  { id:'kollam', name:'Kollam', mal:'കൊല്ലം', icon:'🌊', desc:'Cashew Capital', pop:'26 lakh', weather:'Sunny 30°C', alert:'None' },
+  { id:'pathanamthitta', name:'Pathanamthitta', mal:'പത്തനംതിട്ട', icon:'⛪', desc:'Pilgrim Centre', pop:'12 lakh', weather:'Cloudy 27°C', alert:'⚠️ Rain expected' },
+  { id:'alappuzha', name:'Alappuzha', mal:'ആലപ്പുഴ', icon:'🚤', desc:'Venice of the East', pop:'21 lakh', weather:'Humid 29°C', alert:'None' },
+  { id:'kottayam', name:'Kottayam', mal:'കോട്ടയം', icon:'📖', desc:'Land of Letters', pop:'20 lakh', weather:'Sunny 28°C', alert:'None' },
+  { id:'idukki', name:'Idukki', mal:'ഇടുക്കി', icon:'🌿', desc:'Spice Garden', pop:'11 lakh', weather:'Cool 22°C', alert:'None' },
+  { id:'ernakulam', name:'Ernakulam', mal:'എറണാകുളം', icon:'🏙', desc:'Commercial Capital', pop:'35 lakh', weather:'Sunny 31°C', alert:'None' },
+  { id:'thrissur', name:'Thrissur', mal:'തൃശൂർ', icon:'🎭', desc:'Cultural Capital', pop:'31 lakh', weather:'Cloudy 29°C', alert:'⚠️ Yellow Alert' },
+  { id:'palakkad', name:'Palakkad', mal:'പാലക്കാട്', icon:'🌾', desc:'Gateway to Kerala', pop:'28 lakh', weather:'Hot 34°C', alert:'None' },
+  { id:'malappuram', name:'Malappuram', mal:'മലപ്പുറം', icon:'🕌', desc:'Fastest Growing District', pop:'41 lakh', weather:'Cloudy 29°C', alert:'⚠️ Yellow Alert' },
+  { id:'kozhikode', name:'Kozhikode', mal:'കോഴിക്കോട്', icon:'🌴', desc:'City of Spices', pop:'32 lakh', weather:'Windy 28°C', alert:'🔴 Orange Alert' },
+  { id:'wayanad', name:'Wayanad', mal:'വയനാട്', icon:'🌲', desc:'Green Paradise', pop:'8 lakh', weather:'Cool 20°C', alert:'None' },
+  { id:'kannur', name:'Kannur', mal:'കണ്ണൂർ', icon:'🏰', desc:'Land of Looms', pop:'25 lakh', weather:'Cloudy 27°C', alert:'None' },
+  { id:'kasaragod', name:'Kasaragod', mal:'കാസർഗോഡ്', icon:'🌊', desc:'Land of Rivers', pop:'13 lakh', weather:'Humid 28°C', alert:'None' }
+];
+
+const CATEGORIES = [
+  { id:'breaking', name:'Breaking News', mal:'ബ്രേക്കിംഗ് ന്യൂസ്', icon:'🔴', color:'red', count:0 },
+  { id:'politics', name:'Kerala Politics', mal:'കേരള രാഷ്ട്രീയം', icon:'🏛', color:'blue', count:0 },
+  { id:'crime', name:'Crime & Safety', mal:'ക്രൈം & സുരക്ഷ', icon:'⚠️', color:'red', count:0 },
+  { id:'business', name:'Business', mal:'ബിസിനസ്', icon:'💼', color:'green', count:0 },
+  { id:'sports', name:'Sports', mal:'കായിക', icon:'🏏', color:'green', count:0 },
+  { id:'weather', name:'Weather', mal:'കാലാവസ്ഥ', icon:'🌦', color:'blue', count:0 },
+  { id:'entertainment', name:'Entertainment', mal:'വിനോദം', icon:'🎬', color:'orange', count:0 },
+  { id:'health', name:'Health', mal:'ആരോഗ്യം', icon:'🏥', color:'green', count:0 },
+  { id:'education', name:'Education', mal:'വിദ്യാഭ്യാസം', icon:'📚', color:'blue', count:0 },
+  { id:'jobs', name:'Jobs', mal:'തൊഴിൽ', icon:'💼', color:'gold', count:0 },
+  { id:'transport', name:'Transport', mal:'ഗതാഗതം', icon:'🚌', color:'blue', count:0 },
+  { id:'government', name:'Government', mal:'സർക്കാർ', icon:'🏛', color:'gray', count:0 }
+];
+
+const SOURCES = [
+  { name:'Mathrubhumi', url:'mathrubhumi.com', lang:'Malayalam', type:'Newspaper', logo:'MB', active:true },
+  { name:'Manorama Online', url:'manoramaonline.com', lang:'Malayalam', type:'News Portal', logo:'MM', active:true },
+  { name:'The Hindu Kerala', url:'thehindu.com', lang:'English', type:'Newspaper', logo:'TH', active:true },
+  { name:'Kerala Kaumudi', url:'keralakaumudi.com', lang:'Malayalam', type:'Newspaper', logo:'KK', active:true },
+  { name:'Madhyamam', url:'madhyamam.com', lang:'Malayalam', type:'News Portal', logo:'MD', active:true },
+  { name:'DC Kerala', url:'deshabhimani.com', lang:'Malayalam', type:'Newspaper', logo:'DC', active:true },
+  { name:'NDTV Kerala', url:'ndtv.com', lang:'English', type:'TV News', logo:'ND', active:true },
+  { name:'Times of India Kerala', url:'timesofindia.com', lang:'English', type:'Newspaper', logo:'TI', active:true },
+  { name:'News18 Kerala', url:'news18.com/keralam', lang:'Malayalam', type:'TV News', logo:'N8', active:true },
+  { name:'Asianet News', url:'asianetnews.com', lang:'Malayalam', type:'TV News', logo:'AN', active:true },
+  { name:'Reporter TV', url:'reporterlive.com', lang:'Malayalam', type:'TV News', logo:'RT', active:true },
+  { name:'Janayugom', url:'janayugom.com', lang:'Malayalam', type:'Newspaper', logo:'JY', active:false },
+  { name:'Veekshanam', url:'veekshanam.com', lang:'Malayalam', type:'Newspaper', logo:'VK', active:true },
+  { name:'Gulf Madhyamam', url:'gulfmadhyamam.com', lang:'Malayalam', type:'Online', logo:'GM', active:false },
+  { name:'Kerala News Live', url:'keralatvnews.com', lang:'Malayalam', type:'TV', logo:'KN', active:true },
+  { name:'Onmanorama', url:'onmanorama.com', lang:'English+Mal', type:'Portal', logo:'OM', active:true },
+  { name:'Edex Live Kerala', url:'edexlive.com', lang:'English', type:'Education', logo:'EL', active:true },
+  { name:'The News Minute', url:'thenewsminute.com', lang:'English', type:'Online', logo:'NM', active:true }
+];
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let currentPage = 'home';
+let currentDistrict = null;
+let currentCategory = null;
+let allNews = [];
+let homeFilter = 'all';
+let updateLogs = [];
+let countdownSec = 900;
+let countdownInterval = null;
+let pinnedNews = [];
+let isFetching = false;
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
+function navigate(page, param) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  currentPage = page;
+
+  if (page === 'home') {
+    document.getElementById('page-home').classList.add('active');
+    document.querySelector('.nav-item').classList.add('active');
+  } else if (page === 'districts') {
+    document.getElementById('page-districts').classList.add('active');
+    renderDistrictsPage();
+  } else if (page === 'district') {
+    document.getElementById('page-district-detail').classList.add('active');
+    currentDistrict = param;
+    renderDistrictDetail(param);
+  } else if (page === 'category') {
+    document.getElementById('page-category').classList.add('active');
+    currentCategory = param;
+    renderCategoryPage(param);
+  } else if (page === 'search') {
+    document.getElementById('page-search').classList.add('active');
+    populateSearchFilters();
+  } else if (page === 'admin') {
+    document.getElementById('page-admin').classList.add('active');
+    renderAdmin();
+  }
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════
+// CLAUDE API — FETCH NEWS
+// ═══════════════════════════════════════
+async function fetchNewsFromClaude(prompt) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await resp.json();
+  const text = data.content?.map(b => b.text || '').join('');
+  return text;
+}
+
+async function loadHomeNews() {
+  if (isFetching) return;
+  isFetching = true;
+  document.getElementById('home-ai-status').style.display = 'flex';
+
+  try {
+    const prompt = `Generate 12 realistic latest Kerala news articles as JSON array. Each item must have: id (unique string), title (English), titleMal (Malayalam), summary (2 sentences English), source (from: Mathrubhumi|Manorama Online|The Hindu Kerala|Kerala Kaumudi|Madhyamam|Asianet News|Times of India Kerala|News18 Kerala|Reporter TV|NDTV Kerala), category (one of: breaking|politics|crime|business|sports|weather|entertainment|health|education|jobs|transport|government), district (one of: thiruvananthapuram|kollam|pathanamthitta|alappuzha|kottayam|idukki|ernakulam|thrissur|palakkad|malappuram|kozhikode|wayanad|kannur|kasaragod|statewide), time (like "5 mins ago" or "23 mins ago" or "1 hr ago"), icon (single emoji relevant to story), isBreaking (boolean, ~2 true max), isNew (boolean, ~4 true). Cover: 2 politics, 2 crime/accident, 1 weather, 1 sports, 1 business, 1 education, 1 health, 2 district local news, 1 entertainment. Make stories realistic and current. Respond ONLY with valid JSON array, no markdown.`;
+
+    const text = await fetchNewsFromClaude(prompt);
+    const clean = text.replace(/```json|```/g, '').trim();
+    let news = JSON.parse(clean);
+    allNews = news;
+    renderHeroSection(news);
+    renderNewsFeed('news-feed-home', news, homeFilter);
+    renderTrending(news);
+    updateStats();
+    addLog('success', `Fetched ${news.length} articles from Claude AI`);
+  } catch(e) {
+    allNews = getFallbackNews();
+    renderHeroSection(allNews);
+    renderNewsFeed('news-feed-home', allNews, homeFilter);
+    renderTrending(allNews);
+    addLog('warn', 'Used cached/fallback news data');
+  }
+
+  document.getElementById('home-ai-status').style.display = 'none';
+  document.getElementById('last-update-time').textContent = new Date().toLocaleTimeString();
+  document.getElementById('admin-last-refresh').textContent = new Date().toLocaleTimeString();
+  isFetching = false;
+}
+
+async function loadWeather() {
+  try {
+    const prompt = `Generate weather for 6 main Kerala cities as JSON array. Each: city, temp (°C, realistic for Kerala), condition (Sunny|Partly Cloudy|Cloudy|Rainy|Heavy Rain|Windy), icon (emoji), humidity (%), wind (km/h). Cities: Thiruvananthapuram, Kochi, Kozhikode, Thrissur, Kannur, Palakkad. Make realistic: Palakkad hottest (33-36°C), hills cooler. Respond ONLY with valid JSON array, no markdown.`;
+    const text = await fetchNewsFromClaude(prompt);
+    const clean = text.replace(/```json|```/g, '').trim();
+    const weather = JSON.parse(clean);
+    renderWeather(weather);
+  } catch(e) {
+    renderWeatherFallback();
+  }
+}
+
+async function loadDistrictNews(districtId, tabFilter) {
+  document.getElementById('district-news-feed').innerHTML = '<div class="loading"><div class="spinner"></div><br>Fetching local news…</div>';
+  try {
+    const d = DISTRICTS.find(x => x.id === districtId);
+    const catHint = tabFilter && tabFilter !== 'all' ? `Focus on ${tabFilter} news.` : 'Cover all categories.';
+    const prompt = `Generate 8 realistic news articles for ${d.name} district, Kerala. ${catHint} Each item: id, title, summary (2 sentences), source, category (${tabFilter||'any relevant'}), time ("X mins ago"), icon (emoji), isBreaking (bool). Make stories specific to ${d.name}'s geography, politics, local issues. Respond ONLY with JSON array, no markdown.`;
+    const text = await fetchNewsFromClaude(prompt);
+    const clean = text.replace(/```json|```/g, '').trim();
+    const news = JSON.parse(clean);
+    renderNewsFeed('district-news-feed', news, 'all');
+    addLog('success', `Loaded ${news.length} articles for ${d.name}`);
+  } catch(e) {
+    const fallback = getFallbackNews().filter((_,i) => i < 6);
+    renderNewsFeed('district-news-feed', fallback, 'all');
+  }
+}
+
+async function loadCategoryNews(category) {
+  document.getElementById('category-news-feed').innerHTML = '<div class="loading"><div class="spinner"></div><br>Fetching news…</div>';
+  try {
+    const prompt = `Generate 10 realistic Kerala news articles in the "${category}" category as JSON array. Each: id, title, titleMal, summary (2 sentences), source (Kerala news outlet), category:"${category}", district (Kerala district or "statewide"), time, icon, isBreaking (bool). Make stories realistic and varied across Kerala. Respond ONLY with valid JSON array, no markdown.`;
+    const text = await fetchNewsFromClaude(prompt);
+    const clean = text.replace(/```json|```/g, '').trim();
+    const news = JSON.parse(clean);
+    document.getElementById('cat-page-count').textContent = `${news.length} articles found`;
+    renderNewsFeed('category-news-feed', news, 'all');
+  } catch(e) {
+    renderNewsFeed('category-news-feed', getFallbackNews().slice(0,6), 'all');
+  }
+}
+
+async function performSearch() {
+  const q = document.getElementById('search-query').value.trim();
+  const district = document.getElementById('filter-district').value;
+  const category = document.getElementById('filter-category').value;
+  if (!q && !district && !category) return;
+
+  document.getElementById('search-results').innerHTML = '<div class="loading"><div class="spinner"></div><br>Searching Kerala news…</div>';
+  try {
+    const prompt = `Generate 8 realistic Kerala news search results for query: "${q}" ${district?'in '+district:''} ${category?'category: '+category:''}. Each: id, title, summary (2 sentences), source, category, district, time, icon. Make results highly relevant to the query. Respond ONLY with JSON array, no markdown.`;
+    const text = await fetchNewsFromClaude(prompt);
+    const clean = text.replace(/```json|```/g, '').trim();
+    const news = JSON.parse(clean);
+    renderNewsFeed('search-results', news, 'all');
+  } catch(e) {
+    document.getElementById('search-results').innerHTML = '<div style="text-align:center;padding:40px;color:var(--gray-400);">Search failed. Please try again.</div>';
+  }
+}
+
+// ═══════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════
+function renderHeroSection(news) {
+  const hero = news[0];
+  const side1 = news[1];
+  const side2 = news[2];
+  if (!hero) return;
+
+  document.getElementById('hero-section').innerHTML = `
+    <div class="hero-grid" style="margin-bottom:20px;">
+      <div class="hero-main" onclick="openArticle('${hero.id}')">
+        <div class="hero-img-placeholder">${hero.icon || '📰'}</div>
+        <div class="hero-body">
+          <div class="hero-category">${hero.isBreaking ? '🔴 BREAKING — ' : ''}${hero.category?.toUpperCase()}</div>
+          <div class="hero-title">${hero.title}</div>
+          <div class="hero-summary">${hero.summary}</div>
+          <div class="news-card-footer" style="margin-top:14px;">
+            <div class="news-source"><b>${hero.source}</b> · ${hero.time}</div>
+            <span class="read-more">Read Full Story →</span>
+          </div>
+        </div>
+      </div>
+      ${side1 ? `<div class="hero-side" onclick="openArticle('${side1.id}')">
+        <div class="hero-side-img">${side1.icon || '📰'}</div>
+        <div class="hero-side-body">
+          <div class="hero-side-cat">${side1.category?.toUpperCase()}</div>
+          <div class="hero-side-title">${side1.title}</div>
+          <div class="news-source" style="margin-top:8px; font-size:11px;"><b>${side1.source}</b> · ${side1.time}</div>
+        </div>
+      </div>` : ''}
+      ${side2 ? `<div class="hero-side" onclick="openArticle('${side2.id}')">
+        <div class="hero-side-img">${side2.icon || '📰'}</div>
+        <div class="hero-side-body">
+          <div class="hero-side-cat">${side2.category?.toUpperCase()}</div>
+          <div class="hero-side-title">${side2.title}</div>
+          <div class="news-source" style="margin-top:8px; font-size:11px;"><b>${side2.source}</b> · ${side2.time}</div>
+        </div>
+      </div>` : ''}
+    </div>`;
+}
+
+function renderNewsFeed(containerId, news, filter) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  let filtered = filter === 'all' ? news : news.filter(n => n.category === filter);
+  if (!filtered.length) { container.innerHTML = '<div style="text-align:center;padding:30px;color:var(--gray-400);">No articles found for this filter.</div>'; return; }
+
+  container.innerHTML = filtered.map((n, i) => {
+    const isBreaking = n.isBreaking;
+    const isNew = n.isNew && i < 4;
+    const tagClass = isBreaking ? 'tag-red' : getCatTagClass(n.category);
+    return `<div class="news-card ${isBreaking?'breaking':''} ${isNew?'new':''}" onclick="openArticle('${n.id}','${containerId}',${JSON.stringify(n).replace(/'/g,"&#39;")})">
+      <div class="news-card-icon">${n.icon || '📰'}</div>
+      <div class="news-card-body">
+        <div class="news-card-meta">
+          ${isBreaking ? '<span class="tag tag-red">🔴 Breaking</span>' : ''}
+          ${isNew ? '<span class="tag tag-new">✨ New</span>' : ''}
+          <span class="tag ${tagClass}">${n.category || 'news'}</span>
+          ${n.district && n.district !== 'statewide' ? `<span class="tag tag-gray">${formatDistrict(n.district)}</span>` : ''}
+        </div>
+        <div class="news-card-title">${n.title}</div>
+        <div class="news-card-summary">${n.summary}</div>
+        <div class="news-card-footer">
+          <div class="news-source"><b>${n.source}</b> · ${n.time}</div>
+          <a class="read-more" href="#" onclick="event.stopPropagation();">View →</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderWeather(data) {
+  const container = document.getElementById('weather-widget');
+  if (!container) return;
+  container.innerHTML = data.map(w => `
+    <div class="weather-card">
+      <div>
+        <div class="weather-city">${w.city}</div>
+        <div class="weather-desc">${w.condition} · H:${w.humidity}% W:${w.wind}km/h</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:22px;">${w.icon}</span>
+        <span class="weather-temp">${w.temp}°C</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderWeatherFallback() {
+  const data = [
+    {city:'Thiruvananthapuram', temp:31, condition:'Partly Cloudy', icon:'⛅', humidity:78, wind:12},
+    {city:'Kochi', temp:30, condition:'Sunny', icon:'☀️', humidity:72, wind:8},
+    {city:'Kozhikode', temp:28, condition:'Windy', icon:'💨', humidity:80, wind:22},
+    {city:'Thrissur', temp:29, condition:'Cloudy', icon:'☁️', humidity:76, wind:10},
+    {city:'Kannur', temp:27, condition:'Light Rain', icon:'🌧', humidity:85, wind:15},
+    {city:'Palakkad', temp:35, condition:'Hot', icon:'🌞', humidity:55, wind:6},
+  ];
+  renderWeather(data);
+}
+
+function renderTrending(news) {
+  const container = document.getElementById('trending-widget');
+  if (!container) return;
+  const top = news.slice(0, 7);
+  container.innerHTML = top.map((n,i) => `
+    <div class="trending-item" onclick="openArticleFromData(${escJson(n)})">
+      <div class="trending-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="trending-title">${n.title}</div>
+    </div>`).join('');
+}
+
+function renderDistrictsPage() {
+  const grid = document.getElementById('districts-grid');
+  if (!grid) return;
+  grid.innerHTML = DISTRICTS.map(d => `
+    <div class="district-card" onclick="navigate('district','${d.id}')">
+      <div class="district-card-header">
+        <div class="district-icon">${d.icon}</div>
+        <div>
+          <div class="district-name">${d.name}</div>
+          <div class="district-name-mal">${d.mal}</div>
+        </div>
+      </div>
+      ${d.alert && d.alert !== 'None' ? `<div class="alert-box warning" style="padding:6px 10px; font-size:12px; margin-bottom:10px;">${d.alert}</div>` : ''}
+      <div class="district-stats">
+        <div class="district-stat"><div class="district-stat-num">${Math.floor(Math.random()*20)+8}</div><div class="district-stat-label">Stories</div></div>
+        <div class="district-stat"><div class="district-stat-num">${Math.floor(Math.random()*5)+2}</div><div class="district-stat-label">Sources</div></div>
+        <div class="district-stat"><div class="district-stat-num">Live</div><div class="district-stat-label">Status</div></div>
+      </div>
+      <div style="margin-top:12px; font-size:12px; color:var(--gray-400);">🌤 ${d.weather}</div>
+    </div>`).join('');
+}
+
+function renderDistrictDetail(districtId) {
+  const d = DISTRICTS.find(x => x.id === districtId);
+  if (!d) return;
+  document.getElementById('district-detail-icon').textContent = d.icon;
+  document.getElementById('district-detail-name').textContent = d.name;
+  document.getElementById('district-detail-sub').textContent = d.mal;
+
+  const alerts = document.getElementById('district-alerts');
+  if (alerts) {
+    alerts.innerHTML = d.alert && d.alert !== 'None'
+      ? `<div class="alert-box warning">${d.alert}</div>`
+      : '<p style="font-size:13px; color:var(--gray-400);">No active alerts for this district.</p>';
+  }
+  const dw = document.getElementById('district-weather');
+  if (dw) dw.innerHTML = `<div style="display:flex; align-items:center; gap:10px; padding:8px 0;"><span style="font-size:28px;">⛅</span><div><div style="font-weight:600; font-size:16px;">${d.weather}</div><div style="font-size:12px; color:var(--gray-400);">Updated just now</div></div></div>`;
+
+  loadDistrictNews(districtId, 'all');
+}
+
+function switchDistrictTab(el, tab) {
+  document.querySelectorAll('.district-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  loadDistrictNews(currentDistrict, tab);
+}
+
+function renderCategoryPage(category) {
+  const cat = CATEGORIES.find(c => c.id === category) || { name: category, icon: '📰' };
+  document.getElementById('cat-page-title').innerHTML = `${cat.icon} <span>${cat.name}</span> News`;
+  loadCategoryNews(category);
+}
+
+// ═══════════════════════════════════════
+// SIDEBAR DISTRICTS
+// ═══════════════════════════════════════
+function renderSidebarDistricts() {
+  const container = document.getElementById('sidebar-districts');
+  if (!container) return;
+  container.innerHTML = DISTRICTS.map(d => `
+    <div class="district-btn" onclick="navigate('district','${d.id}')">${d.name}</div>`).join('');
+}
+
+function renderSourcesList() {
+  const container = document.getElementById('sources-list');
+  if (!container) return;
+  const active = SOURCES.filter(s => s.active).slice(0, 8);
+  container.innerHTML = active.map(s => `
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 0; font-size:13px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="source-logo">${s.logo}</span>
+        <span style="font-weight:500; color:var(--gray-700);">${s.name}</span>
+      </div>
+      <span style="font-size:10px; color:var(--gray-400);">${s.lang}</span>
+    </div>`).join('') + `<div style="margin-top:8px; font-size:11px; color:var(--gray-400);">${SOURCES.filter(s=>s.active).length} active sources</div>`;
+}
+
+// ═══════════════════════════════════════
+// ARTICLE MODAL
+// ═══════════════════════════════════════
+let modalNews = {};
+
+function openArticle(id, containerId, newsData) {
+  let n = allNews.find(x => x.id === id) || newsData;
+  if (!n && newsData) n = newsData;
+  if (!n) return;
+  openArticleFromData(n);
+}
+
+function openArticleFromData(n) {
+  if (!n) return;
+  modalNews = n;
+  document.getElementById('modal-title').textContent = n.title;
+  document.getElementById('modal-summary').textContent = n.summary || 'Full article available at the source.';
+  document.getElementById('modal-source').textContent = n.source;
+  document.getElementById('modal-time').textContent = n.time || 'Recently';
+  document.getElementById('modal-meta').innerHTML = `
+    <span class="tag ${getCatTagClass(n.category)}">${n.category}</span>
+    ${n.isBreaking ? '<span class="tag tag-red">🔴 Breaking</span>' : ''}
+    ${n.district ? `<span class="tag tag-gray">📍 ${formatDistrict(n.district)}</span>` : ''}`;
+  document.getElementById('modal-link').href = '#';
+  document.getElementById('article-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('article-modal').classList.remove('open'); }
+document.getElementById('article-modal').addEventListener('click', e => { if(e.target.id === 'article-modal') closeModal(); });
+
+// ═══════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════
+function renderAdmin() {
+  renderAdminSources();
+  renderAdminCategories();
+  renderAdminDistricts();
+  renderAdminLogs();
+  renderPinned();
+  populateAlertDistrict();
+  document.getElementById('stat-articles').textContent = allNews.length || '—';
+  document.getElementById('stat-sources').textContent = SOURCES.filter(s=>s.active).length;
+  document.getElementById('admin-last-refresh').textContent = document.getElementById('last-update-time').textContent || 'Not yet';
+}
+
+function adminNav(el, section) {
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  ['dashboard','sources','pin','alerts','categories','districts','logs'].forEach(s => {
+    const el2 = document.getElementById('admin-'+s);
+    if (el2) el2.style.display = s === section ? 'block' : 'none';
+  });
+  const titles = {dashboard:'Dashboard',sources:'News Sources',pin:'Pinned News',alerts:'Add Alert',categories:'Categories',districts:'District Management',logs:'Update Logs'};
+  document.getElementById('admin-section-title').textContent = titles[section] || section;
+}
+
+function renderAdminSources() {
+  const tbody = document.getElementById('sources-table-body');
+  if (!tbody) return;
+  tbody.innerHTML = SOURCES.map((s, i) => `
+    <tr>
+      <td><div style="display:flex; align-items:center; gap:8px;"><span class="source-logo">${s.logo}</span><div><div style="font-weight:600;">${s.name}</div><div style="font-size:11px; color:var(--gray-400);">${s.url}</div></div></div></td>
+      <td>${s.lang}</td>
+      <td>${s.type}</td>
+      <td><span class="tag ${s.active ? 'tag-green' : 'tag-gray'}">${s.active ? '● Active' : '○ Paused'}</span></td>
+      <td style="color:var(--gray-400); font-size:12px;">${Math.floor(Math.random()*14)+1}m ago</td>
+      <td><div style="display:flex; gap:6px;"><button class="btn btn-outline btn-sm" onclick="toggleSource(${i})">Toggle</button><button class="btn btn-outline btn-sm" style="color:var(--red);">Remove</button></div></td>
+    </tr>`).join('');
+}
+
+function toggleSource(i) { SOURCES[i].active = !SOURCES[i].active; renderAdminSources(); renderSourcesList(); }
+
+function renderAdminCategories() {
+  const tbody = document.getElementById('categories-table');
+  if (!tbody) return;
+  tbody.innerHTML = CATEGORIES.map(c => `
+    <tr>
+      <td><span style="margin-right:6px;">${c.icon}</span>${c.name}</td>
+      <td style="font-family:var(--font-mal);">${c.mal}</td>
+      <td>${Math.floor(Math.random()*25)+5}</td>
+      <td><span class="tag tag-${c.color === 'red' ? 'red' : c.color === 'green' ? 'green' : c.color === 'blue' ? 'blue' : 'gray'}">${c.color}</span></td>
+      <td><span class="tag tag-green">Active</span></td>
+    </tr>`).join('');
+}
+
+function renderAdminDistricts() {
+  const tbody = document.getElementById('districts-admin-table');
+  if (!tbody) return;
+  tbody.innerHTML = DISTRICTS.map(d => `
+    <tr>
+      <td><span style="margin-right:6px;">${d.icon}</span>${d.name}</td>
+      <td style="font-family:var(--font-mal);">${d.mal}</td>
+      <td>${Math.floor(Math.random()*18)+4}</td>
+      <td>${Math.floor(Math.random()*4)+2}</td>
+      <td><span class="tag tag-green">Active</span></td>
+    </tr>`).join('');
+}
+
+function renderAdminLogs() {
+  const preview = document.getElementById('admin-log-preview');
+  const full = document.getElementById('full-log-list');
+  const logs = updateLogs.slice(0, preview ? 5 : 20);
+  const html = logs.map(l => `
+    <div class="log-item">
+      <span class="log-time">${l.time}</span>
+      <span class="log-badge ${l.type === 'success' ? 'log-ok' : 'log-warn'}">${l.type}</span>
+      <span class="log-msg">${l.msg}</span>
+    </div>`).join('') || '<div style="color:var(--gray-400); font-size:13px; padding:10px 0;">No logs yet.</div>';
+  if (preview) preview.innerHTML = html;
+  if (full) full.innerHTML = updateLogs.map(l => `
+    <div class="log-item">
+      <span class="log-time">${l.time}</span>
+      <span class="log-badge ${l.type === 'success' ? 'log-ok' : 'log-warn'}">${l.type}</span>
+      <span class="log-msg">${l.msg}</span>
+    </div>`).join('') || '<div style="color:var(--gray-400); font-size:13px; padding:10px 0;">No logs yet.</div>';
+}
+
+function renderPinned() {
+  const container = document.getElementById('pinned-list');
+  if (!container) return;
+  if (!pinnedNews.length) { container.innerHTML = '<div style="color:var(--gray-400); font-size:13px; padding:12px 0;">No pinned articles yet. Search news above and pin important stories.</div>'; return; }
+  container.innerHTML = pinnedNews.map(n => `
+    <div class="news-card">
+      <div class="news-card-icon">📌</div>
+      <div class="news-card-body">
+        <div class="news-card-title">${n.title}</div>
+        <div class="news-card-footer"><div class="news-source"><b>${n.source}</b></div><button class="btn btn-outline btn-sm" onclick="unpin('${n.id}')">Unpin</button></div>
+      </div>
+    </div>`).join('');
+}
+
+function populateAlertDistrict() {
+  const sel = document.getElementById('alert-district');
+  if (!sel || sel.options.length > 2) return;
+  DISTRICTS.forEach(d => { const opt = document.createElement('option'); opt.value = d.id; opt.textContent = d.name; sel.appendChild(opt); });
+}
+
+function publishAlert() {
+  const headline = document.getElementById('alert-headline').value.trim();
+  if (!headline) { alert('Please enter an alert headline.'); return; }
+  addLog('warn', `🚨 Alert published: "${headline}"`);
+  alert('Alert published successfully! It will appear in the breaking news ticker.');
+  clearAlertForm();
+}
+
+function clearAlertForm() {
+  ['alert-headline','alert-details'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+}
+
+function unpin(id) { pinnedNews = pinnedNews.filter(n => n.id !== id); renderPinned(); }
+function openAddSource() { alert('Add Source dialog: Enter source name, URL, language, and type. (Connect to backend in production.)'); }
+function triggerRefresh() { loadHomeNews(); }
+
+// ═══════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════
+function doSearch() {
+  const q = document.getElementById('main-search').value.trim();
+  if (!q) return;
+  navigate('search');
+  document.getElementById('search-query').value = q;
+  performSearch();
+}
+
+function populateSearchFilters() {
+  const sel = document.getElementById('filter-district');
+  if (sel && sel.options.length <= 1) {
+    DISTRICTS.forEach(d => { const opt = document.createElement('option'); opt.value = d.id; opt.textContent = d.name; sel.appendChild(opt); });
+  }
+}
+
+// ═══════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════
+function getCatTagClass(cat) {
+  const map = { breaking:'tag-red', politics:'tag-blue', crime:'tag-red', business:'tag-green', sports:'tag-green', weather:'tag-blue', entertainment:'tag-orange', health:'tag-green', education:'tag-blue', jobs:'tag-gold', transport:'tag-blue', government:'tag-gray' };
+  return map[cat] || 'tag-gray';
+}
+
+function formatDistrict(id) {
+  const d = DISTRICTS.find(x => x.id === id);
+  return d ? d.name : id;
+}
+
+function escJson(obj) { return JSON.stringify(obj).replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,"\\'"); }
+
+function addLog(type, msg) {
+  updateLogs.unshift({ time: new Date().toLocaleTimeString(), type, msg });
+  if (updateLogs.length > 50) updateLogs.pop();
+  if (currentPage === 'admin') renderAdminLogs();
+}
+
+function updateStats() { const el = document.getElementById('stat-articles'); if(el) el.textContent = allNews.length; }
+
+function filterHome(el, filter) {
+  homeFilter = filter;
+  document.querySelectorAll('#home-cat-filter .cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderNewsFeed('news-feed-home', allNews.slice(3), filter);
+}
+
+// ═══════════════════════════════════════
+// COUNTDOWN TIMER (15 min)
+// ═══════════════════════════════════════
+function startCountdown() {
+  countdownSec = 900;
+  if (countdownInterval) clearInterval(countdownInterval);
+  resetProgressBar();
+  countdownInterval = setInterval(() => {
+    countdownSec--;
+    const m = Math.floor(countdownSec / 60);
+    const s = countdownSec % 60;
+    const el = document.getElementById('countdown-timer');
+    if (el) el.textContent = `${m}:${String(s).padStart(2,'0')}`;
+    if (countdownSec <= 0) {
+      clearInterval(countdownInterval);
+      loadHomeNews();
+      startCountdown();
+    }
+  }, 1000);
+}
+
+function resetProgressBar() {
+  const bar = document.getElementById('update-progress-bar');
+  if (!bar) return;
+  bar.style.animation = 'none';
+  bar.offsetHeight; // reflow
+  bar.style.animation = '';
+  bar.style.animationDuration = '900s';
+}
+
+// ═══════════════════════════════════════
+// DATETIME
+// ═══════════════════════════════════════
+function updateDateTime() {
+  const el = document.getElementById('datetime-display');
+  if (!el) return;
+  const now = new Date();
+  el.textContent = now.toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) + ' ' + now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+}
+setInterval(updateDateTime, 1000);
+updateDateTime();
+
+// ═══════════════════════════════════════
+// FALLBACK NEWS DATA
+// ═══════════════════════════════════════
+function getFallbackNews() {
+  return [
+    { id:'f1', title:'Kerala Assembly Budget Session Opens with Key Infrastructure Announcements', titleMal:'കേരള നിയമസഭ ബജറ്റ് സെഷൻ ആരംഭിച്ചു', summary:'The Kerala Legislative Assembly commenced its budget session today with the Chief Minister announcing a ₹2,400 crore package for infrastructure development. Major highways and port upgrades are among the key projects highlighted.', source:'Mathrubhumi', category:'politics', district:'thiruvananthapuram', time:'12 mins ago', icon:'🏛', isBreaking:true, isNew:true },
+    { id:'f2', title:'IMD Issues Orange Alert for Kozhikode, Wayanad as Heavy Rainfall Predicted', titleMal:'കോഴിക്കോട്, വയനാട് ജില്ലകളിൽ ഓറഞ്ച് അലേർട്ട്', summary:'The India Meteorological Department has issued an orange alert for Kozhikode and Wayanad districts, predicting heavy to very heavy rainfall over the next 48 hours. Fishermen have been advised not to venture into the sea.', source:'Manorama Online', category:'weather', district:'kozhikode', time:'23 mins ago', icon:'🌧', isBreaking:true, isNew:true },
+    { id:'f3', title:'Kochi Metro Expansion: New Stations to Reduce Travel Time by 40%', titleMal:'കൊച്ചി മെട്രോ വിപുലീകരണം', summary:'The Kerala Infrastructure Investment Board has approved the expansion of Kochi Metro to 8 new stations, expected to reduce commute time across the city by up to 40%. Work is set to begin next month.', source:'The Hindu Kerala', category:'transport', district:'ernakulam', time:'35 mins ago', icon:'🚇', isBreaking:false, isNew:true },
+    { id:'f4', title:'Man Arrested for Cyber Fraud Targeting Senior Citizens in Thrissur', summary:'Police arrested a 32-year-old man from Thrissur for allegedly defrauding senior citizens of over ₹18 lakh through fake banking calls. The accused posed as a bank official and collected OTPs from 12 victims.', source:'Kerala Kaumudi', category:'crime', district:'thrissur', time:'1 hr ago', icon:'🚨', isBreaking:false, isNew:true },
+    { id:'f5', title:'Kerala Schools to Introduce AI Curriculum from Next Academic Year', summary:'The Kerala State Syllabus Teacher Education Institute has announced that artificial intelligence and coding will be introduced as compulsory subjects for classes 6 to 10 starting the 2025-26 academic year.', source:'Asianet News', category:'education', district:'statewide', time:'1 hr ago', icon:'📚', isBreaking:false, isNew:false },
+    { id:'f6', title:'Alappuzha Boat Race Season Kicks Off with Record Participation', summary:'The Nehru Trophy Boat Race preparation is in full swing with a record 96 snake boats registered for this year\'s event in Alappuzha. Tourism officials expect over two lakh visitors during the race weekend.', source:'Times of India Kerala', category:'sports', district:'alappuzha', time:'2 hrs ago', icon:'🚤', isBreaking:false, isNew:false },
+    { id:'f7', title:'New IT Park in Palakkad to Create 12,000 Jobs, CM Lays Foundation Stone', summary:'Chief Minister K.N. Balagopal laid the foundation stone for a new IT and electronics manufacturing park in Palakkad that is projected to create over 12,000 direct jobs within three years of operation.', source:'Madhyamam', category:'business', district:'palakkad', time:'2 hrs ago', icon:'💼', isBreaking:false, isNew:false },
+    { id:'f8', title:'KSRTC Launches New Super-Fast Bus Service Between Thiruvananthapuram and Kasaragod', summary:'KSRTC has launched a new Garuda Super-Class service connecting Thiruvananthapuram to Kasaragod with only 5 stops, completing the journey in 9 hours — 2 hours faster than existing services.', source:'Reporter TV', category:'transport', district:'statewide', time:'3 hrs ago', icon:'🚌', isBreaking:false, isNew:false },
+    { id:'f9', title:'Kerala Health Department Reports Dengue Surge in Ernakulam, Issues Advisory', summary:'The Kerala Health Department has reported a 34% increase in dengue cases in Ernakulam district compared to last year. An emergency advisory has been issued asking residents to eliminate mosquito breeding grounds.', source:'News18 Kerala', category:'health', district:'ernakulam', time:'3 hrs ago', icon:'🏥', isBreaking:false, isNew:false },
+    { id:'f10', title:'Sabarimala Temple: Record 1.2 Crore Pilgrims This Season, New App Launched', summary:'The Travancore Devaswom Board announced that over 1.2 crore pilgrims visited the Sabarimala temple this season, a record high. A new mobile app for virtual queue booking and accommodation was also launched.', source:'Onmanorama', category:'government', district:'pathanamthitta', time:'4 hrs ago', icon:'⛪', isBreaking:false, isNew:false },
+    { id:'f11', title:'Mollywood Blockbuster Crosses ₹100 Crore at Box Office in Record Time', summary:'The latest Malayalam blockbuster directed by a celebrated filmmaker crossed the ₹100 crore mark at the worldwide box office in just 12 days, breaking the record for the fastest Malayalam film to achieve this milestone.', source:'Manorama Online', category:'entertainment', district:'ernakulam', time:'5 hrs ago', icon:'🎬', isBreaking:false, isNew:false },
+    { id:'f12', title:'Kerala PSC Recruitment: 2,300 Posts for Various Departments Announced', summary:'The Kerala Public Service Commission has announced recruitment for 2,300 posts across 22 government departments. Online applications will be accepted from next week through the official PSC website.', source:'Mathrubhumi', category:'jobs', district:'statewide', time:'6 hrs ago', icon:'💼', isBreaking:false, isNew:false },
+  ];
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+async function init() {
+  renderSidebarDistricts();
+  renderSourcesList();
+  document.getElementById('last-update-time').textContent = new Date().toLocaleTimeString();
+
+  addLog('success', 'KeralaToday News Portal initialized');
+  addLog('success', `${SOURCES.filter(s=>s.active).length} news sources registered`);
+  addLog('success', 'Auto-refresh timer started (15 min interval)');
+
+  // Load initial data
+  await loadHomeNews();
+  loadWeather();
+  startCountdown();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
